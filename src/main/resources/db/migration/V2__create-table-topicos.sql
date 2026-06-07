@@ -1,0 +1,13 @@
+CREATE TABLE topicos (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    mensaje TEXT NOT NULL,
+    autor VARCHAR(255) NOT NULL,
+    categoria ENUM('PROGRAMACION', 'IA', 'FRONTEND', 'DATOS', 'INNOVACION', 'MARKETING', 'DISENO') NOT NULL,
+    fecha_creacion TIMESTAMP NOT NULL,
+    estado ENUM('NO_RESPONDIDO', 'RESPONDIDO', 'RESUELTO') NOT NULL,
+    abierto BOOLEAN NOT NULL,
+    cantidad_respuestas INT NOT NULL,
+    curso_id BIGINT,
+    CONSTRAINT fk_curso FOREIGN KEY (curso_id) REFERENCES cursos(id) ON DELETE SET NULL
+);
